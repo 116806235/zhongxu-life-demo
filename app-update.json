@@ -1,14 +1,14 @@
 {
-  "version": "4.6.8",
-  "versionCode": 40608,
-  "onlineVersion": "众需生活-4.6.8-小程序同源在线版.html",
-  "apkUrl": "https://116806235.github.io/zhongxu-life-demo/download/zhongxu-life-latest.apk?v=40608",
-  "downloadPage": "https://116806235.github.io/zhongxu-life-demo/download/?v=40608",
+  "version": "4.6.9",
+  "versionCode": 40609,
+  "onlineVersion": "众需生活-4.6.9-小程序同源在线版.html",
+  "apkUrl": "https://116806235.github.io/zhongxu-life-demo/download/zhongxu-life-latest.apk?v=40609",
+  "downloadPage": "https://116806235.github.io/zhongxu-life-demo/download/?v=40609",
   "releaseNotes": [
     "修复AI管家返回后页面内容残留问题",
     "安卓返回键优先关闭弹窗",
     "安卓导航栏与内容区对齐优化",
     "小程序、安卓和iPhone功能同源"
   ],
-  "publishedAt": "2026-12-07T20:24:15.984Z"
+  "publishedAt": "2026-12-07T21:01:39.905Z"
 }
