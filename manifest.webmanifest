@@ -3,7 +3,7 @@
   "short_name": "众需生活",
   "description": "AI创作、同城供需、捎一程、担保交易与合伙人经营平台",
   "lang": "zh-CN",
-  "start_url": "./众需生活-4.6.8-小程序同源在线版.html?source=pwa",
+  "start_url": "./app.html?source=pwa",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
@@ -27,22 +27,22 @@
     {
       "name": "首页",
       "short_name": "首页",
-      "url": "./众需生活-4.6.8-小程序同源在线版.html?source=pwa"
+      "url": "./app.html?source=pwa"
     },
     {
       "name": "交易",
       "short_name": "交易",
-      "url": "./众需生活-4.6.8-小程序同源在线版.html?source=pwa#market"
+      "url": "./app.html?source=pwa#market"
     },
     {
       "name": "AI创作",
       "short_name": "创作",
-      "url": "./众需生活-4.6.8-小程序同源在线版.html?source=pwa#create"
+      "url": "./app.html?source=pwa#create"
     },
     {
       "name": "合伙人后台",
       "short_name": "合伙人",
-      "url": "./众需生活-4.6.8-小程序同源在线版.html?source=pwa#agent"
+      "url": "./app.html?source=pwa#agent"
     }
   ]
 }

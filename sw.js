@@ -1,6 +1,8 @@
 const CACHE_NAME = "zhongxu-life-4.6.8-v1";
 const APP_SHELL = [
   "./众需生活-4.6.8-小程序同源在线版.html",
+  "./app.html",
+  "./app-update.json",
   "./index.html",
   "./download/index.html",
   "./manifest.webmanifest",
