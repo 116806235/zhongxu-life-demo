@@ -1,14 +1,14 @@
 {
   "name": "众需生活",
   "short_name": "众需生活",
-  "description": "AI 生活创作、互动娱乐与供需协作平台",
+  "description": "AI创作、同城供需、捎一程、担保交易与合伙人经营平台",
   "lang": "zh-CN",
-  "start_url": "./众需生活-可交互演示.html",
+  "start_url": "./众需生活-4.6.8-小程序同源在线版.html?source=pwa",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
   "background_color": "#f7f2e9",
-  "theme_color": "#1e2d32",
+  "theme_color": "#17372d",
   "icons": [
     {
       "src": "./assets/icons/icon-192.png",
@@ -25,44 +25,24 @@
   ],
   "shortcuts": [
     {
-      "name": "拍照或录像",
-      "short_name": "拍摄",
-      "url": "./众需生活-可交互演示.html#camera"
+      "name": "首页",
+      "short_name": "首页",
+      "url": "./众需生活-4.6.8-小程序同源在线版.html?source=pwa"
     },
     {
-      "name": "找项目",
-      "short_name": "找项目",
-      "url": "./众需生活-可交互演示.html#market"
+      "name": "交易",
+      "short_name": "交易",
+      "url": "./众需生活-4.6.8-小程序同源在线版.html?source=pwa#market"
     },
     {
-      "name": "K歌",
-      "short_name": "K歌",
-      "url": "./众需生活-可交互演示.html#ktv"
+      "name": "AI创作",
+      "short_name": "创作",
+      "url": "./众需生活-4.6.8-小程序同源在线版.html?source=pwa#create"
     },
     {
-      "name": "全站搜索",
-      "short_name": "搜索",
-      "url": "./众需生活-可交互演示.html#search"
-    },
-    {
-      "name": "AI客服",
-      "short_name": "AI客服",
-      "url": "./众需生活-可交互演示.html#assistant"
-    },
-    {
-      "name": "我的钱包",
-      "short_name": "钱包",
-      "url": "./众需生活-可交互演示.html#wallet"
-    },
-    {
-      "name": "开始直播",
-      "short_name": "直播",
-      "url": "./众需生活-可交互演示.html#live-setup"
-    },
-    {
-      "name": "直接扫描",
-      "short_name": "扫一扫",
-      "url": "./众需生活-可交互演示.html#scan"
+      "name": "合伙人后台",
+      "short_name": "合伙人",
+      "url": "./众需生活-4.6.8-小程序同源在线版.html?source=pwa#agent"
     }
   ]
 }
