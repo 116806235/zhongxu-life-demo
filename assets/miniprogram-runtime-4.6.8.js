@@ -935,6 +935,7 @@
     this.__components = {};
     this.__componentListeners = {};
     this._destroyed = false;
+    this._visible = false;
     Object.keys(definition).forEach(function (key) {
       if (key !== "data" && typeof definition[key] === "function") this[key] = definition[key];
     }, this);
@@ -952,7 +953,7 @@
   };
 
   PageInstance.prototype.__zxRenderPage = function () {
-    if (!pageHost || this._destroyed) return;
+    if (!pageHost || this._destroyed || !this._visible || currentPage !== this) return;
     var scrollTop = pageHost.scrollTop;
     pageHost.innerHTML = "";
     var pageElement = document.createElement("page");
@@ -1067,6 +1068,7 @@
     navigationStack.push(instance);
     currentPage = instance;
     currentRoute = route;
+    instance._visible = true;
     updateHeader(route);
     if (typeof instance.onLoad === "function") instance.onLoad(query);
     instance.__zxRenderPage();
@@ -1080,7 +1082,8 @@
     if (!page) return;
     if (typeof page.onHide === "function") page.onHide();
     if (callUnload && typeof page.onUnload === "function") page.onUnload();
-    page._destroyed = true;
+    page._visible = false;
+    if (callUnload) page._destroyed = true;
   }
 
   function navigate(action, url) {
@@ -1100,6 +1103,7 @@
       }
       currentRoute = currentPage.route;
       ensurePageStyle(currentRoute);
+      currentPage._visible = true;
       currentPage.__zxRenderPage();
       updateHeader(currentRoute);
       if (typeof currentPage.onShow === "function") currentPage.onShow();
@@ -1886,6 +1890,14 @@
     getCurrentRoute: function () { return currentRoute; },
     getLastNavigationError: function () { return lastNavigationError; },
     canGoBack: function () { return navigationStack.length > 1; },
+    handleBack: function () {
+      if (modalStack.length) {
+        var modal = modalStack.pop();
+        if (modal) modal.remove();
+        return true;
+      }
+      return window.__ZX_APP__.goBack();
+    },
     goBack: function () {
       if (navigationStack.length <= 1) return false;
       navigate("navigateBack", "1");
