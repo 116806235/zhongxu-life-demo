@@ -1336,7 +1336,7 @@
   function cloudCall(options) {
     var name = String(options && options.name || "");
     var data = options && options.data || {};
-    getAppCloudbase()
+    return getAppCloudbase()
       .then(function (client) {
         return client.app.callFunction({ name: name, data: data });
       })
