@@ -1,17 +1,17 @@
 {
-  "version": "4.6.27",
-  "versionCode": 40627,
-  "onlineVersion": "众需生活-4.6.27-小程序同源在线版.html",
-  "apkUrl": "https://116806235.github.io/zhongxu-life-demo/download/zhongxu-life-latest.apk?v=40627",
-  "downloadPage": "https://116806235.github.io/zhongxu-life-demo/download/?v=40627",
+  "version": "4.6.28",
+  "versionCode": 40628,
+  "onlineVersion": "众需生活-4.6.28-小程序同源在线版.html",
+  "apkUrl": "https://116806235.github.io/zhongxu-life-demo/download/zhongxu-life-latest.apk?v=40628",
+  "downloadPage": "https://116806235.github.io/zhongxu-life-demo/download/?v=40628",
   "releaseNotes": [
-    "一人短剧工厂改为生成剧本、人工审核、生成分镜、人工审核的串行流程",
-    "剧本和分镜支持逐项编辑、单选、全选、取消全选与批量删除",
-    "短剧模型可独立选择并按成本设置套餐价格，低于成本时禁止生成",
-    "朋友圈单页模式支持公开歌曲直接播放，并增加微信原生音频兜底",
-    "修复公开作品编号与本地作品编号不一致导致的找不到作品",
-    "AI创作和AI问答页面持续显示“AI生成/人工智能生成”显著标识",
-    "优化捎一程定位、同城活动、订单中心与移动端页面适配"
+    "新增Wan2.1 Turbo、Seedance 2.0 Mini和Seedance 2.0 Fast经济视频模型",
+    "短剧工厂默认5秒低价试片，Wan2.1 Turbo最低500积分",
+    "所有剧本、画面、视频和配音模型在页面内直接显示整单价格",
+    "价格按模型成本、25%失败储备、30%运营成本和最低30%净利润核算",
+    "模型超出时长限制时自动提示并禁止提交",
+    "保留剧本审核、分镜审核、编辑和批量删除闭环",
+    "AI生成标识、朋友圈单页播放和移动端适配继续保留"
   ],
-  "publishedAt": "2026-12-08T06:02:55.914Z"
+  "publishedAt": "2026-12-08T06:24:16.806Z"
 }
