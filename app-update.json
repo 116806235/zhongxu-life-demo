@@ -1,17 +1,18 @@
 {
-  "version": "4.6.29",
-  "versionCode": 40629,
-  "onlineVersion": "众需生活-4.6.29-小程序同源在线版.html",
-  "apkUrl": "https://116806235.github.io/zhongxu-life-demo/download/zhongxu-life-latest.apk?v=40629",
-  "downloadPage": "https://116806235.github.io/zhongxu-life-demo/download/?v=40629",
+  "version": "4.6.31",
+  "versionCode": 40631,
+  "onlineVersion": "众需生活-4.6.31-小程序同源在线版.html",
+  "apkUrl": "https://116806235.github.io/zhongxu-life-demo/download/zhongxu-life-latest.apk?v=40631",
+  "downloadPage": "https://116806235.github.io/zhongxu-life-demo/download/?v=40631",
   "releaseNotes": [
     "短剧流程新增开拍前关键因素提醒，先生成并审核剧本",
     "剧本通过后再拆人物、场景、关键道具和角色声线",
     "支持角色与道具三视图生成、上传、审核和任务失败申诉",
     "分镜和视频任务自动引用已锁定参考图，减少换脸换装和道具漂移",
     "三视图每张100积分，任务启动后按约定计费，后台支持审核退费",
+    "新增超级管理员AI任务退费审核页，支持退费、驳回和审计记录",
     "经济视频模型和30%最低净利润定价继续保留",
     "剧本、人物道具声线、分镜的页面顺序已严格纠正"
   ],
-  "publishedAt": "2026-12-08T06:43:31.612Z"
+  "publishedAt": "2026-12-08T07:54:46.891Z"
 }
