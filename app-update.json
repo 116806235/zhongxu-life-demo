@@ -1,14 +1,18 @@
 {
-  "version": "4.6.10",
-  "versionCode": 40610,
-  "onlineVersion": "众需生活-4.6.10-小程序同源在线版.html",
-  "apkUrl": "https://116806235.github.io/zhongxu-life-demo/download/zhongxu-life-latest.apk?v=40610",
-  "downloadPage": "https://116806235.github.io/zhongxu-life-demo/download/?v=40610",
+  "version": "4.6.13",
+  "versionCode": 40613,
+  "onlineVersion": "众需生活-4.6.13-小程序同源在线版.html",
+  "apkUrl": "https://116806235.github.io/zhongxu-life-demo/download/zhongxu-life-latest.apk?v=40613",
+  "downloadPage": "https://116806235.github.io/zhongxu-life-demo/download/?v=40613",
   "releaseNotes": [
+    "修复歌曲歌词不显示、逐句不同步的问题",
+    "修复公开帖子编号与本地作品编号不一致导致的找不到作品",
+    "公开、点赞、发布回跳和微信转发统一支持作品编号别名",
+    "AI生成标识升级为高对比固定横幅",
     "移除未开通的连续与后台定位接口",
     "地图和捎一程改用已开通的前台模糊定位",
     "修复账号串号、资料页循环刷新与页面兼容问题",
     "AI生成显著标识与深度合成类目材料已提交"
   ],
-  "publishedAt": "2026-12-07T23:40:25.277Z"
+  "publishedAt": "2026-12-08T02:20:39.533Z"
 }

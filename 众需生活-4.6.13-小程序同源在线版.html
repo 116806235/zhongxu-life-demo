@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#f7f2e9">
+  <meta name="app-version" content="4.6.13">
+  <meta name="app-runtime" content="miniprogram-same-source">
+  <meta name="app-route-count" content="83">
+  <title>众需生活</title>
+  <style>
+    html,body{margin:0;padding:0;width:100%;max-width:100%;height:100%;background:#f7f2e9;overflow:hidden;touch-action:manipulation}
+    #zx-app{position:absolute;inset:0;display:flex;flex-direction:column;width:100%;max-width:100%;height:100%;background:#f7f2e9;overflow:hidden}
+    #zx-native-header{display:flex;align-items:center;min-height:44px;padding-top:env(safe-area-inset-top);box-sizing:content-box;background:#f7f2e9;border-bottom:1px solid rgba(53,44,31,.08);z-index:30000;flex:none}
+    #zx-native-header.zx-hidden{display:none}
+    .zx-nav-back{width:64px;height:44px;border:0;background:transparent;font-size:15px;color:#303028;display:flex;align-items:center;justify-content:flex-start;padding-left:16px;box-sizing:border-box}
+    .zx-nav-title{flex:1;text-align:center;font-size:17px;font-weight:700;color:#302c26;padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .zx-nav-gap{width:64px;height:44px}
+    #zx-page-host{position:relative;flex:1;width:100%;max-width:100%;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch}
+    #zx-page-host.zx-locked{overflow:hidden}
+    #zx-page-host > .zx-page{display:block;width:100%;max-width:100%;min-height:100%;box-sizing:border-box}
+    ai-content-badge,bottom-nav,content-share-sheet,cover-picker,floating-music-player,global-assistant,search-bar,upstream-ads,video-effect-preview,voice-mic,voice-mode-field,wheel-select{display:block;min-width:0;box-sizing:border-box}
+    #zx-boot{padding:28px 22px;color:#302c26;font:15px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+    #zx-boot strong{display:block;font-size:20px;margin-bottom:10px}
+    #zx-boot small{display:block;margin-top:14px;color:#7d7468;word-break:break-all}
+    .zx-toast{position:fixed;left:50%;top:46%;transform:translate(-50%,-50%);max-width:78vw;padding:12px 17px;border-radius:12px;background:rgba(28,27,24,.9);color:#fff;font-size:14px;line-height:1.55;text-align:center;z-index:60000;pointer-events:none}
+    .zx-loading{position:fixed;left:50%;top:46%;transform:translate(-50%,-50%);min-width:120px;padding:18px;border-radius:14px;background:rgba(28,27,24,.9);color:#fff;font-size:14px;text-align:center;z-index:60001}
+    .zx-loading::before{content:"";display:block;width:24px;height:24px;margin:0 auto 10px;border:3px solid rgba(255,255,255,.25);border-top-color:#fff;border-radius:50%;animation:zx-spin .8s linear infinite}
+    @keyframes zx-spin{to{transform:rotate(360deg)}}
+    .zx-mask{position:fixed;inset:0;background:rgba(0,0,0,.42);display:flex;align-items:center;justify-content:center;z-index:61000;padding:24px;box-sizing:border-box}
+    .zx-modal{width:min(92vw,420px);max-height:78vh;overflow:auto;background:#fff;border-radius:16px;box-shadow:0 18px 60px rgba(0,0,0,.22);color:#2e2a24}
+    .zx-modal-title{padding:20px 20px 4px;font-size:18px;font-weight:700;text-align:center}
+    .zx-modal-content{padding:12px 20px 18px;font-size:15px;line-height:1.65;white-space:pre-wrap;text-align:center;color:#5e574d}
+    .zx-modal-input{width:calc(100% - 40px);margin:0 20px 14px;padding:11px;border:1px solid #ddd3c4;border-radius:10px;font:inherit;box-sizing:border-box}
+    .zx-modal-actions{display:flex;border-top:1px solid #eee7dc}
+    .zx-modal-actions button{flex:1;border:0;background:transparent;padding:14px 8px;font:inherit;color:#6d6458}
+    .zx-modal-actions button.primary{color:#a95b31;font-weight:700}
+    .zx-modal-actions button+button{border-left:1px solid #eee7dc}
+    .zx-sheet{width:min(92vw,420px);align-self:flex-end;background:#fff;border-radius:16px 16px 0 0;overflow:hidden;margin-bottom:calc(env(safe-area-inset-bottom)*-1);padding-bottom:env(safe-area-inset-bottom)}
+    .zx-sheet button{display:block;width:100%;border:0;border-top:1px solid #eee7dc;background:#fff;padding:15px;font:inherit;color:#302c26}
+    .zx-sheet button.cancel{color:#8a8175}
+    .zx-native-bridge-error{padding:20px;color:#9f3f32;font-size:14px;line-height:1.7}
+    view,scroll-view,swiper,swiper-item,block,movable-area,movable-view,picker,camera{display:block}
+    text{display:inline}
+    image{display:block;position:relative;overflow:hidden}
+    image>img{display:block;width:100%;height:100%;object-fit:cover}
+    scroll-view[scroll-x]{overflow-x:auto;overflow-y:hidden;white-space:nowrap}
+    scroll-view[scroll-y]{overflow-y:auto;overflow-x:hidden}
+    movable-area{position:relative;overflow:hidden}
+    movable-view{position:absolute}
+    input,textarea{font:inherit}
+    button{font:inherit;border:0;outline:0;background-color:transparent;appearance:none;-webkit-appearance:none;-webkit-tap-highlight-color:transparent}
+    button:focus,button:focus-visible{outline:0}
+    button:active{filter:brightness(.97)}
+    input,textarea,select{outline:0}
+    input:focus,textarea:focus,select:focus{outline:0}
+  </style>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="众需生活">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./assets/icons/icon-192.png">
+</head>
+<body>
+  <div id="zx-app">
+    <div id="zx-native-header" class="zx-hidden">
+      <button id="zx-nav-back" class="zx-nav-back" type="button">‹ 返回</button>
+      <div id="zx-nav-title" class="zx-nav-title">众需生活</div>
+      <div class="zx-nav-gap"></div>
+    </div>
+    <main id="zx-page-host">
+      <div id="zx-boot"><strong>众需生活正在加载</strong><div>正在载入小程序同源页面、组件和业务逻辑。</div><small id="zx-boot-note"></small></div>
+    </main>
+  </div>
+  <script>window.__ZX_MP_MANIFEST__={"version":"4.6.13","routes":83,"generatedAt":"2026-12-08T02:20:27.594Z"};</script>
+  <script src="./assets/cloudbase.full.js"></script>
+  
+  <script src="./assets/miniprogram-bootstrap-4.6.13.js"></script>
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("./sw.js").catch(function(){});}</script>
+</body>
+</html>
