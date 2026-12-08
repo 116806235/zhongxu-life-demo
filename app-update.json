@@ -1,9 +1,9 @@
 {
-  "version": "4.6.39",
-  "versionCode": 40639,
-  "onlineVersion": "众需生活-4.6.39-小程序同源在线版.html",
-  "apkUrl": "https://116806235.github.io/zhongxu-life-demo/download/zhongxu-life-latest.apk?v=40639",
-  "downloadPage": "https://116806235.github.io/zhongxu-life-demo/download/?v=40639",
+  "version": "4.6.40",
+  "versionCode": 40640,
+  "onlineVersion": "众需生活-4.6.40-小程序同源在线版.html",
+  "apkUrl": "https://116806235.github.io/zhongxu-life-demo/download/zhongxu-life-latest.apk?v=40640",
+  "downloadPage": "https://116806235.github.io/zhongxu-life-demo/download/?v=40640",
   "releaseNotes": [
     "歌曲生成和本人声线合成完成后，页面顶部直接展示发行中心",
     "发行中心同步展示平台存证、可信时间戳和电子版权状态",
@@ -14,5 +14,5 @@
     "旧分享与发行入口继续兼容，原有作品和路由不删除",
     "全量回归、两档屏幕巡检和88个同源页面构建通过"
   ],
-  "publishedAt": "2026-12-08T20:15:00.428Z"
+  "publishedAt": "2026-12-08T20:18:46.813Z"
 }
