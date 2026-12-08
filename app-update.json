@@ -1,9 +1,9 @@
 {
-  "version": "4.6.31",
-  "versionCode": 40631,
-  "onlineVersion": "众需生活-4.6.31-小程序同源在线版.html",
-  "apkUrl": "https://116806235.github.io/zhongxu-life-demo/download/zhongxu-life-latest.apk?v=40631",
-  "downloadPage": "https://116806235.github.io/zhongxu-life-demo/download/?v=40631",
+  "version": "4.6.32",
+  "versionCode": 40632,
+  "onlineVersion": "众需生活-4.6.32-小程序同源在线版.html",
+  "apkUrl": "https://116806235.github.io/zhongxu-life-demo/download/zhongxu-life-latest.apk?v=40632",
+  "downloadPage": "https://116806235.github.io/zhongxu-life-demo/download/?v=40632",
   "releaseNotes": [
     "短剧流程新增开拍前关键因素提醒，先生成并审核剧本",
     "剧本通过后再拆人物、场景、关键道具和角色声线",
@@ -14,5 +14,5 @@
     "经济视频模型和30%最低净利润定价继续保留",
     "剧本、人物道具声线、分镜的页面顺序已严格纠正"
   ],
-  "publishedAt": "2026-12-08T08:00:18.376Z"
+  "publishedAt": "2026-12-08T09:00:26.135Z"
 }
