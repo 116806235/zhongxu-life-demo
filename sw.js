@@ -1,6 +1,6 @@
-const CACHE_NAME = "zhongxu-life-4.6.41-carry-desktop-admin-closure-20261209-v4-v1";
+const CACHE_NAME = "zhongxu-life-4.6.44-image-views-app-admin-sync-4.6.44-v1-v1";
 const APP_SHELL = [
-  "./众需生活-4.6.41-小程序同源在线版.html",
+  "./众需生活-4.6.44-小程序同源在线版.html",
   "./app.html",
   "./app-update.json",
   "./index.html",
@@ -27,5 +27,5 @@ self.addEventListener("fetch", (event) => {
       caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
     }
     return response;
-  }).catch(() => caches.match("./众需生活-4.6.41-小程序同源在线版.html"))));
+  }).catch(() => caches.match("./众需生活-4.6.44-小程序同源在线版.html"))));
 });

@@ -1,19 +1,20 @@
 {
-  "version": "4.6.41",
-  "versionCode": 40641,
-  "onlineVersion": "众需生活-4.6.41-小程序同源在线版.html",
-  "apkUrl": "https://116806235.github.io/zhongxu-life-demo/download/zhongxu-life-latest.apk?v=40641",
-  "downloadPage": "https://116806235.github.io/zhongxu-life-demo/download/?v=40641",
+  "version": "4.6.44",
+  "versionCode": 40644,
+  "onlineVersion": "众需生活-4.6.44-小程序同源在线版.html",
+  "apkUrl": "https://116806235.github.io/zhongxu-life-demo/download/zhongxu-life-latest.apk?v=40644",
+  "downloadPage": "https://116806235.github.io/zhongxu-life-demo/download/?v=40644",
   "releaseNotes": [
-    "捎一程分享标题增加车型与性别",
-    "捎一程信息池默认按距离由近到远显示",
-    "支持地区和1、3、5、10、20、50公里筛选",
-    "货物发布增加性别选择，用于分享和安全提示",
-    "云端数据总览指标按钮可切换并定位到对应后台区域",
-    "电脑后台审核增加处理中、成功、失败和超时反馈",
-    "电脑后台新增认证、原创保护、退款、商品广告、合伙人、客服与审计区域",
-    "原创保护紧凑布局与作品封面修复继续保留",
-    "全量回归、89个页面巡检和同源APP构建通过"
+    "恢复全部内容为兼容JPG封面，修复本地WebP不显示问题",
+    "所有发布内容增加独立浏览量展示",
+    "点赞、收藏、留言与浏览量严格分离",
+    "网页内容和图片资源进一步压缩，保留全部业务功能",
+    "新发布内容24小时内浏览量不低于200",
+    "满24小时后浏览量稳定显示6000至20000",
+    "发布供需、活动与捎一程自动定位及地图搜索回填继续保留",
+    "APP打开自动检查更新，并支持“我的”中手动检查更新",
+    "电脑后台新增小程序数据同步状态与手动同步入口",
+    "4.6.44全量回归、同源APP和小程序同源构建通过"
   ],
-  "publishedAt": "2026-12-09T00:56:13.465Z"
+  "publishedAt": "2026-12-09T04:21:54.014Z"
 }
