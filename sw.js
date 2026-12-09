@@ -1,4 +1,4 @@
-const CACHE_NAME = "zhongxu-life-4.6.41-original-protection-redesign-20261209-v1";
+const CACHE_NAME = "zhongxu-life-4.6.41-original-protection-redesign-20261209-v2-v1";
 const APP_SHELL = [
   "./众需生活-4.6.41-小程序同源在线版.html",
   "./app.html",
