@@ -314,7 +314,7 @@
 
   function resolveAsset(value) {
     var text = String(value || "");
-    if (/^\/assets\//.test(text)) return text.slice(1);
+    if (/^\/(?:assets|packages|pages)\//.test(text)) return text.slice(1);
     return text;
   }
 
