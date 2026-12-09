@@ -1,4 +1,4 @@
-const CACHE_NAME = "zhongxu-life-4.6.41-carry-share-nearby-admin-scroll-20261209-v3-v1";
+const CACHE_NAME = "zhongxu-life-4.6.41-carry-desktop-admin-closure-20261209-v4-v1";
 const APP_SHELL = [
   "./众需生活-4.6.41-小程序同源在线版.html",
   "./app.html",
