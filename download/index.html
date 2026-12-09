@@ -4,16 +4,111 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#17372d">
-  <title>众需生活 4.6.49 · 安卓下载与苹果体验</title>
+  <title>众需生活 4.6.50 · 微信、安卓、苹果与鸿蒙安装</title>
   <style>
-    :root{--ink:#23362f;--green:#315b4b;--gold:#e7bd77;--paper:#f7f2e9;--line:#ded8cd}
+    :root{--ink:#23362f;--green:#315b4b;--gold:#e7bd77;--paper:#f7f2e9;--line:#ded8cd;--active:#315b4b}
     *{box-sizing:border-box}body{margin:0;min-height:100vh;padding:26px 18px 40px;background:radial-gradient(circle at 90% 0,#edd4aa55,transparent 34%),linear-gradient(180deg,#fbf7ef,#eee5d8);font-family:"Microsoft YaHei","PingFang SC",sans-serif;color:var(--ink)}
-    main{width:min(100%,560px);margin:auto}.hero{padding:28px;border-radius:28px;color:white;background:linear-gradient(145deg,#315b4b,#182f28);box-shadow:0 24px 56px #193d3026}.tag{font-size:12px;color:#f0cc8d;font-weight:800;letter-spacing:.08em}h1{margin:14px 0 8px;font-size:36px;line-height:1.22}.hero p{margin:0;color:#d8e5df;font-size:14px;line-height:1.75}.version{display:inline-block;margin-top:16px;padding:8px 12px;border-radius:999px;background:#ffffff1c;font-size:12px;font-weight:800}.card{margin-top:16px;padding:20px;border-radius:22px;background:#fffdf9;border:1px solid var(--line);box-shadow:0 14px 34px #5d4a2a12}.button{display:flex;align-items:center;justify-content:center;min-height:56px;margin-top:10px;border-radius:16px;text-decoration:none;font-weight:900;font-size:15px}.android{color:white;background:linear-gradient(135deg,#d67a44,#b55431)}.ios{color:#26483d;background:#edf4ed;border:1px solid #d6e1d7}.web{color:#26483d;background:#fff8e9;border:1px solid #eadabd}.title{font-size:18px;font-weight:900}.step{display:flex;gap:10px;margin-top:11px;color:#65736d;font-size:13px;line-height:1.65}.step b{display:grid;place-items:center;width:24px;height:24px;flex:0 0 24px;border-radius:8px;color:white;background:var(--green);font-size:11px}.note{margin-top:12px;padding:12px;border-radius:13px;background:#f6ead8;color:#79634f;font-size:12px;line-height:1.65}code{word-break:break-all;font-size:11px}
+    main{width:min(100%,620px);margin:auto}.hero{padding:28px;border-radius:28px;color:white;background:linear-gradient(145deg,#315b4b,#182f28);box-shadow:0 24px 56px #193d3026}.tag{font-size:12px;color:#f0cc8d;font-weight:800;letter-spacing:.08em}h1{margin:14px 0 8px;font-size:34px;line-height:1.22}.hero p{margin:0;color:#d8e5df;font-size:14px;line-height:1.75}.version{display:inline-block;margin-top:16px;padding:8px 12px;border-radius:999px;background:#ffffff1c;font-size:12px;font-weight:800}
+    #deviceStatus{margin-top:16px;padding:14px 16px;border-radius:16px;color:#294a3e;background:#eaf3ed;border:1px solid #cadacf;font-size:14px;font-weight:800;line-height:1.55}
+    #wechatNotice{display:none;margin-top:14px;padding:16px;border-radius:18px;color:#63451f;background:#fff0ce;border:1px solid #e3c984;font-size:14px;line-height:1.65}
+    .card{margin-top:16px;padding:20px;border-radius:22px;background:#fffdf9;border:2px solid var(--line);box-shadow:0 14px 34px #5d4a2a12;transition:.2s}.card.recommended{border-color:var(--active);box-shadow:0 16px 38px #315b4b2c}.card.recommended .badge{display:inline-block}.badge{display:none;margin-bottom:8px;padding:5px 10px;border-radius:999px;color:white;background:var(--active);font-size:12px;font-weight:800}
+    .button{display:flex;align-items:center;justify-content:center;min-height:56px;margin-top:10px;padding:12px 16px;box-sizing:border-box;border:0;border-radius:16px;text-decoration:none;font-weight:900;font-size:16px;cursor:pointer}.android{color:white;background:linear-gradient(135deg,#d67a44,#b55431)}.ios{color:#26483d;background:#edf4ed;border:1px solid #d6e1d7}.harmony{color:white;background:linear-gradient(135deg,#3c6fc9,#264c97)}.web{color:#26483d;background:#fff8e9;border:1px solid #eadabd}.copy{color:#68482b;background:#f5e4ca;border:1px solid #dfc69e}
+    .title{font-size:19px;font-weight:900}.subtitle{margin-top:6px;color:#6f7d77;font-size:13px;line-height:1.55}.step{display:flex;gap:10px;margin-top:11px;color:#65736d;font-size:14px;line-height:1.65}.step b{display:grid;place-items:center;width:26px;height:26px;flex:0 0 26px;border-radius:8px;color:white;background:var(--green);font-size:12px}.note{margin-top:12px;padding:12px;border-radius:13px;background:#f6ead8;color:#79634f;font-size:13px;line-height:1.65}.compat{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}.compat span{padding:6px 9px;border-radius:999px;color:#5d6b65;background:#eef2eb;font-size:12px}.safe{color:#486658;font-size:12px;line-height:1.6;margin-top:14px}.section-title{margin:26px 4px 0;font-size:14px;color:#708079;font-weight:800}.manual{margin-top:10px;color:#77857f;font-size:13px;line-height:1.6}
+    @media(max-width:420px){body{padding:16px 12px 30px}.hero{padding:22px}h1{font-size:29px}.card{padding:17px;border-radius:19px}.button{font-size:15px}}
   </style>
 </head>
 <body><main>
-  <section class="hero"><div class="tag">众需生活 · 手机应用</div><h1>一个账户，<br>连接小程序、安卓与iPhone</h1><p>安卓安装包与小程序使用同一套 4.6.49 页面、数据和功能；苹果先使用Safari版并添加到主屏幕。</p><div class="version">当前版本 4.6.49 · 40649</div></section>
-  <section class="card"><div class="title">安卓安装包</div><a class="button android" href="./zhongxu-life-latest.apk?v=40649" download>下载安卓 4.6.49</a><div class="step"><b>1</b><span>点击下载后，如微信限制下载，请复制地址到手机浏览器打开。</span></div><div class="step"><b>2</b><span>安装时核对应用名称“众需生活”，仅从本官方页面安装。</span></div></section>
-  <section class="card"><div class="title">苹果手机</div><a class="button ios" href="../众需生活-4.6.49-小程序同源在线版.html">打开iPhone网页版</a><div class="step"><b>1</b><span>使用Safari打开后，点击“分享”→“添加到主屏幕”。</span></div><div class="step"><b>2</b><span>该版本与安卓、小程序同源；App Store正式版将在取得iOS签名环境后替换。</span></div><div class="note">Windows电脑无法直接编译和签名iOS安装包。当前先提供可安装到主屏幕的PWA体验，App Store版本需Mac、Xcode和苹果开发者账号。</div></section>
-  <section class="card"><div class="title">在线体验</div><a class="button web" href="../众需生活-4.6.49-小程序同源在线版.html">直接打开 4.6.49</a><div class="note">请勿在非官方页面输入支付密码、短信验证码或银行卡密码。</div></section>
-</main></body></html>
+  <section class="hero">
+    <div class="tag">众需生活 · 全系统入口</div>
+    <h1>一个账户，<br>连接微信、安卓、苹果与鸿蒙</h1>
+    <p>系统会推荐当前手机正确的安装方式。请不要在微信里直接下载APK，微信限制下载时请使用浏览器打开。</p>
+    <div class="version">当前版本 4.6.50 · 40650</div>
+  </section>
+  <div id="deviceStatus" role="status" aria-live="polite">正在识别当前设备…</div>
+  <div id="wechatNotice">
+    <b>微信内无法完成安装</b><br>
+    请点击右上角“…”→“在浏览器中打开”，或复制安装链接到手机浏览器。
+    <button id="copy-install-link" class="button copy" type="button">复制安装链接</button>
+  </div>
+
+  <section class="card" id="card-android">
+    <div class="badge">推荐</div>
+    <div class="title">安卓手机 / HarmonyOS 4及以下</div>
+    <div class="subtitle">适用于 Android 8.0及以上；HarmonyOS 2、3、4可兼容安卓应用。</div>
+    <a class="button android" href="./zhongxu-life-latest.apk?v=40650" download>下载安卓 4.6.50</a>
+    <div class="compat"><span>Android 8.0+</span><span>HarmonyOS 2/3/4</span><span>自动更新</span></div>
+    <div class="step"><b>1</b><span>建议使用手机自带浏览器打开本页并下载。</span></div>
+    <div class="step"><b>2</b><span>安装时允许浏览器“安装未知来源应用”，核对应用名称为“众需生活”。</span></div>
+  </section>
+
+  <section class="card" id="card-ios">
+    <div class="badge">推荐</div>
+    <div class="title">iPhone / iPad</div>
+    <div class="subtitle">当前不提供IPA直接安装，请使用Safari添加到主屏幕。</div>
+    <a class="button ios" href="../众需生活-4.6.50-小程序同源在线版.html" data-open-pwa>使用Safari打开 4.6.50</a>
+    <div class="step"><b>1</b><span>确认地址栏是Safari，而不是微信或其他浏览器。</span></div>
+    <div class="step"><b>2</b><span>点击底部中间“分享”按钮，再点“添加到主屏幕”。</span></div>
+    <div class="step"><b>3</b><span>名称填写“众需生活”，点击“添加”。</span></div>
+    <div class="note">不要在陌生页面安装“苹果企业签名版”。正式App Store版本需要苹果开发者账号、签名证书和Mac/Xcode构建。</div>
+  </section>
+
+  <section class="card" id="card-harmony-next">
+    <div class="badge">推荐</div>
+    <div class="title">HarmonyOS NEXT / 纯血鸿蒙</div>
+    <div class="subtitle">HarmonyOS NEXT不兼容安卓APK，请使用浏览器版本添加到桌面。</div>
+    <a class="button harmony" href="../众需生活-4.6.50-小程序同源在线版.html" data-open-pwa>打开鸿蒙网页版 4.6.50</a>
+    <div class="step"><b>1</b><span>使用华为浏览器打开本页面和众需生活网页版。</span></div>
+    <div class="step"><b>2</b><span>点击浏览器菜单，选择“添加到桌面”或“添加到主屏幕”。</span></div>
+    <div class="step"><b>3</b><span>返回桌面，点击“众需生活”图标使用。</span></div>
+    <div class="note">原生鸿蒙APP需要单独构建HAP包并通过华为应用市场签名审核，不能安装安卓APK代替。</div>
+  </section>
+
+  <div class="section-title">其他进入方式</div>
+  <section class="card">
+    <div class="title">微信小程序</div>
+    <div class="subtitle">微信内直接搜索“众需生活”，当前小程序版本为 4.6.50。</div>
+    <div class="step"><b>1</b><span>小程序适合微信内浏览、发布和分享。</span></div>
+    <div class="step"><b>2</b><span>使用微信手机号绑定后，与安卓、苹果和鸿蒙共用手机号账号。</span></div>
+  </section>
+
+  <section class="card">
+    <div class="title">通用网页版</div>
+    <div class="subtitle">不确定手机系统时，可先直接打开网页版。</div>
+    <a class="button web" href="../众需生活-4.6.50-小程序同源在线版.html">直接打开 4.6.50</a>
+    <button id="copy-install-link-bottom" class="button copy" type="button">复制官方安装链接</button>
+    <div class="manual">手动选择：安卓/HarmonyOS 4请下载APK；HarmonyOS NEXT和苹果请添加网页版到桌面。</div>
+    <div class="safe">请勿在非官方页面输入支付密码、短信验证码或银行卡密码。</div>
+  </section>
+</main>
+<script>
+(function(){
+  var ua=navigator.userAgent||"";
+  var isWechat=/MicroMessenger/i.test(ua);
+  var isIOS=/iPhone|iPad|iPod/i.test(ua);
+  var isAndroid=/Android/i.test(ua);
+  var isHarmony=/HarmonyOS|OpenHarmony|ArkWeb/i.test(ua);
+  var isHarmonyNext=isHarmony&&!isAndroid;
+  var standalone=window.navigator.standalone===true||window.matchMedia("(display-mode: standalone)").matches;
+  var platform=isIOS?"ios":isHarmonyNext?"harmony-next":isAndroid||isHarmony?"android":"desktop";
+  var cardId=platform==="ios"?"card-ios":platform==="harmony-next"?"card-harmony-next":platform==="android"?"card-android":"";
+  var status=document.getElementById("deviceStatus");
+  if(standalone){status.textContent="已进入众需生活APP模式";}
+  else if(isWechat){status.textContent="检测到微信浏览器：请切换到手机浏览器后继续安装";document.getElementById("wechatNotice").style.display="block";}
+  else if(platform==="ios"){status.textContent="已识别为iPhone/iPad：推荐使用Safari添加到主屏幕";}
+  else if(platform==="harmony-next"){status.textContent="已识别为HarmonyOS NEXT：请使用浏览器版本并添加到桌面";}
+  else if(isHarmony){status.textContent="已识别为HarmonyOS 4或更早版本：可安装安卓APP";}
+  else if(platform==="android"){status.textContent="已识别为安卓手机：推荐下载安卓APP";}
+  else{status.textContent="请根据手机系统选择下面的安装方式";}
+  if(cardId){var active=document.getElementById(cardId);if(active){active.classList.add("recommended");}}
+  function copyLink(){
+    var text=location.href;
+    if(navigator.clipboard&&navigator.clipboard.writeText){return navigator.clipboard.writeText(text).then(done,fail);}
+    try{var input=document.createElement("textarea");input.value=text;input.style.position="fixed";input.style.opacity="0";document.body.appendChild(input);input.select();document.execCommand("copy");document.body.removeChild(input);done();}catch(e){fail();}
+    function done(){status.textContent="官方安装链接已复制，请粘贴到手机浏览器打开";}
+    function fail(){window.prompt("复制下面的官方安装链接",text);}
+  }
+  var copyA=document.getElementById("copy-install-link");if(copyA)copyA.addEventListener("click",copyLink);
+  var copyB=document.getElementById("copy-install-link-bottom");if(copyB)copyB.addEventListener("click",copyLink);
+})();
+</script>
+</body></html>

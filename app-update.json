@@ -1,10 +1,14 @@
 {
-  "version": "4.6.49",
-  "versionCode": 40649,
-  "onlineVersion": "众需生活-4.6.49-小程序同源在线版.html",
-  "apkUrl": "https://116806235.github.io/zhongxu-life-demo/download/zhongxu-life-latest.apk?v=40649",
-  "downloadPage": "https://116806235.github.io/zhongxu-life-demo/download/?v=40649",
+  "version": "4.6.50",
+  "versionCode": 40650,
+  "onlineVersion": "众需生活-4.6.50-小程序同源在线版.html",
+  "apkUrl": "https://116806235.github.io/zhongxu-life-demo/download/zhongxu-life-latest.apk?v=40650",
+  "downloadPage": "https://116806235.github.io/zhongxu-life-demo/download/?v=40650",
   "releaseNotes": [
+    "新增微信、Android、iPhone、HarmonyOS 4及以下、HarmonyOS NEXT自动分流安装引导",
+    "苹果手机明确使用Safari添加到主屏幕，鸿蒙NEXT使用浏览器添加到桌面",
+    "微信内下载APK时提示切换浏览器，并提供官方安装链接复制入口",
+    "Android与HarmonyOS 4继续使用同源APK，最低支持Android 8.0",
     "内容页广告位点击后直接进入该内容的具体席位界面，不再进入广告市场列表",
     "已开放并定价的广告位直接打开对应投放表单，占位席位显示该席位的真实开放状态",
     "需方发布成功后自动进入附近服务商匹配，不再需要手动再点一步",
@@ -25,5 +29,5 @@
     "内容广告位页面新增直达广告市场入口",
     "广告市场名称与入口统一，发布者广告位与广告主市场明确区分"
   ],
-  "publishedAt": "2026-12-09T05:41:22.383Z"
+  "publishedAt": "2026-12-09T14:12:14.262Z"
 }
