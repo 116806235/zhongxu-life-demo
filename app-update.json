@@ -1,9 +1,9 @@
 {
-  "version": "4.6.45",
-  "versionCode": 40645,
-  "onlineVersion": "众需生活-4.6.45-小程序同源在线版.html",
-  "apkUrl": "https://116806235.github.io/zhongxu-life-demo/download/zhongxu-life-latest.apk?v=40645",
-  "downloadPage": "https://116806235.github.io/zhongxu-life-demo/download/?v=40645",
+  "version": "4.6.46",
+  "versionCode": 40646,
+  "onlineVersion": "众需生活-4.6.46-小程序同源在线版.html",
+  "apkUrl": "https://116806235.github.io/zhongxu-life-demo/download/zhongxu-life-latest.apk?v=40646",
+  "downloadPage": "https://116806235.github.io/zhongxu-life-demo/download/?v=40646",
   "releaseNotes": [
     "恢复全部内容为兼容JPG封面，修复本地WebP不显示问题",
     "所有发布内容增加独立浏览量展示",
@@ -14,7 +14,9 @@
     "发布供需、活动与捎一程自动定位及地图搜索回填继续保留",
     "APP打开自动检查更新，并支持“我的”中手动检查更新",
     "电脑后台新增小程序数据同步状态与手动同步入口",
-    "4.6.45全量回归、同源APP和小程序同源构建通过"
+    "内容广告位页面新增直达广告市场入口",
+    "广告市场名称与入口统一，发布者广告位与广告主市场明确区分",
+    "4.6.46全量回归、同源APP和小程序同源构建通过"
   ],
-  "publishedAt": "2026-12-09T04:33:47.751Z"
+  "publishedAt": "2026-12-09T04:45:28.619Z"
 }
