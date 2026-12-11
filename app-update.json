@@ -1,9 +1,9 @@
 {
-  "version": "4.6.57",
-  "versionCode": 40657,
-  "onlineVersion": "众需生活-4.6.57-小程序同源在线版.html",
-  "apkUrl": "https://116806235.github.io/zhongxu-life-demo/download/zhongxu-life-latest.apk?v=40657",
-  "downloadPage": "https://116806235.github.io/zhongxu-life-demo/download/?v=40657",
+  "version": "4.6.66",
+  "versionCode": 40666,
+  "onlineVersion": "众需生活-4.6.66-小程序同源在线版.html",
+  "apkUrl": "https://116806235.github.io/zhongxu-life-demo/download/zhongxu-life-latest.apk?v=40666",
+  "downloadPage": "https://116806235.github.io/zhongxu-life-demo/download/?v=40666",
   "releaseNotes": [
     "模型配置中心新增图片生成、万相2.7、ComfyUI、Seedance、Mureka和4K服务的真实状态诊断",
     "百炼文字模型恢复后重新完成快速、深度、备用和导演模型真实探针",
@@ -54,5 +54,5 @@
     "内容广告位页面新增直达广告市场入口",
     "广告市场名称与入口统一，发布者广告位与广告主市场明确区分"
   ],
-  "publishedAt": "2026-12-10T10:06:54.772Z"
+  "publishedAt": "2026-12-11T01:30:08.002Z"
 }
