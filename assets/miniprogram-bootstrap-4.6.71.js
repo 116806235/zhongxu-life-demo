@@ -1,6 +1,6 @@
 (async function(){
   try{
-    var files=["./assets/miniprogram-bundle-4.6.71.part1.b64","./assets/miniprogram-bundle-4.6.71.part2.b64","./assets/miniprogram-bundle-4.6.71.part3.b64","./assets/miniprogram-bundle-4.6.71.part4.b64"];
+    var files=["./assets/miniprogram-bundle-4.6.71.part1.b64","./assets/miniprogram-bundle-4.6.71.part2.b64","./assets/miniprogram-bundle-4.6.71.part3.b64","./assets/miniprogram-bundle-4.6.71.part4.b64","./assets/miniprogram-bundle-4.6.71.part5.b64"];
     var pieces=await Promise.all(files.map(function(file){
       return fetch(file,{cache:"no-store"}).then(function(response){
         if(!response.ok)throw new Error(file+" "+response.status);
