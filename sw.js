@@ -1,4 +1,4 @@
-const CACHE_NAME = "zhongxu-life-4.6.71-pocket-law-role-narration-analysis-20261214-v1";
+const CACHE_NAME = "zhongxu-life-4.6.71-pocket-law-role-editor-voice-20261214-v1";
 const APP_SHELL = [
   "./众需生活-4.6.71-小程序同源在线版.html",
   "./app.html",
