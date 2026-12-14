@@ -1,4 +1,4 @@
-const CACHE_NAME = "zhongxu-life-4.6.71-pocket-law-final-judgment-ui-lifecycle-20261214-v1";
+const CACHE_NAME = "zhongxu-life-4.6.71-pocket-law-trial-sync-fast-defense-20261214-v1";
 const APP_SHELL = [
   "./众需生活-4.6.71-小程序同源在线版.html",
   "./app.html",
