@@ -9,6 +9,7 @@
   <meta name="app-route-count" content="100">
   <title>众需生活</title>
   <style>
+    :root{--zx-rpx:calc(100vw / 750)}
     html,body{margin:0;padding:0;width:100%;max-width:100%;height:100%;background:#f7f2e9;overflow:hidden;touch-action:manipulation}
     #zx-app{position:absolute;inset:0;display:flex;flex-direction:column;width:100%;max-width:100%;height:100%;background:#f7f2e9;overflow:hidden}
     #zx-native-header{display:flex;align-items:center;min-height:44px;padding-top:env(safe-area-inset-top);box-sizing:content-box;background:#f7f2e9;border-bottom:1px solid rgba(53,44,31,.08);z-index:30000;flex:none}
@@ -19,6 +20,20 @@
     #zx-page-host{position:relative;flex:1;width:100%;max-width:100%;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch}
     #zx-page-host.zx-locked{overflow:hidden}
     #zx-page-host > .zx-page{display:block;width:100%;max-width:100%;min-height:100%;box-sizing:border-box}
+    @media (min-width:900px){
+      :root{--zx-rpx:0.746667px}
+      html,body{background:#e6ded1}
+      #zx-app{background:#e6ded1}
+      #zx-native-header{width:560px;max-width:100%;margin:0 auto;box-sizing:border-box;border-left:1px solid rgba(53,44,31,.08);border-right:1px solid rgba(53,44,31,.08)}
+      #zx-page-host{width:560px;max-width:100%;margin:0 auto;background:#f7f2e9;box-shadow:0 0 0 1px rgba(53,44,31,.08),0 24px 80px rgba(53,44,31,.18)}
+      #zx-page-host>.zx-page{width:100%!important;max-width:100%!important;min-height:100%!important}
+      .zx-page .auth-panel{padding:24px 24px 30px!important;border-radius:26px 26px 0 0!important}
+      .zx-page .auth-consent-row{align-items:center!important;gap:14px!important;min-height:64px;padding:14px 16px!important;cursor:pointer}
+      .zx-page .auth-consent-row input[type="checkbox"]{width:26px!important;height:26px!important;min-width:26px!important;margin:0!important;transform:none!important;accent-color:#2f6b55;cursor:pointer;flex:0 0 26px!important}
+      .zx-page .auth-consent-row text{font-size:15px!important;line-height:1.6!important;color:#334b42!important}
+      .zx-modal{width:min(90vw,560px)}
+      .zx-toast{max-width:560px}
+    }
     ai-content-badge,bottom-nav,content-share-sheet,cover-picker,floating-music-player,global-assistant,search-bar,timeline-player,upstream-ads,video-effect-preview,voice-mic,voice-mode-field,wheel-select{display:block;min-width:0;box-sizing:border-box}
     #zx-boot{padding:28px 22px;color:#302c26;font:15px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
     #zx-boot strong{display:block;font-size:20px;margin-bottom:10px}
@@ -72,7 +87,7 @@
       <div id="zx-boot"><strong>众需生活正在加载</strong><div>正在载入小程序同源页面、组件和业务逻辑。</div><small id="zx-boot-note"></small></div>
     </main>
   </div>
-  <script>window.__ZX_MP_MANIFEST__={"version":"4.6.77","routes":100,"generatedAt":"2026-12-16T11:31:49.422Z"};</script>
+  <script>window.__ZX_MP_MANIFEST__={"version":"4.6.77","routes":100,"generatedAt":"2026-12-16T14:41:07.318Z"};</script>
   <script src="./assets/cloudbase.full.js"></script>
   
   <script src="./assets/miniprogram-bootstrap-4.6.77.js"></script>
