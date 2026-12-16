@@ -1,4 +1,4 @@
-const CACHE_NAME = "zhongxu-life-4.6.77-zhongxu-4677-desktop-agreement-checkbox-20261217-v1";
+const CACHE_NAME = "zhongxu-life-4.6.77-zhongxu-4677-account-password-login-20261217-v1";
 const APP_SHELL = [
   "./众需生活-4.6.77-小程序同源在线版.html",
   "./app.html",

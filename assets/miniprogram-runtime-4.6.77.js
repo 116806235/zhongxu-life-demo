@@ -902,6 +902,21 @@
       element.value = checkboxValue;
       element.checked = isTruthy(interpolate(attrs.checked || "", scope));
     }
+    if (node.tag === "input") {
+      var requestedInputType = stringValue(interpolate(attrs.type || "text", scope));
+      var passwordInput = attrs.password !== undefined &&
+        isTruthy(interpolate(attrs.password, scope));
+      element.type = passwordInput
+        ? "password"
+        : requestedInputType === "number"
+          ? "number"
+          : requestedInputType === "digit"
+            ? "tel"
+            : requestedInputType || "text";
+      if (requestedInputType === "number" || requestedInputType === "digit") {
+        element.inputMode = "numeric";
+      }
+    }
     if (node.tag === "picker") {
       element.style.cursor = "pointer";
       element.addEventListener("click", function () {
@@ -1399,6 +1414,8 @@
       try {
         var app = window.cloudbase.init({
           env: "zhonxvshenghuo-d2gx2x3u83b552dc7",
+          region: "ap-shanghai",
+          endPointMode: "GATEWAY",
           timeout: 20000
         });
         resolve({
@@ -1449,6 +1466,56 @@
       throw new Error("INVALID_PHONE_NUMBER");
     }
     return digits;
+  }
+
+  function normalizeAppAccount(value) {
+    return String(value || "").trim().toLowerCase();
+  }
+
+  function validateAppAccount(value) {
+    return /^[a-z0-9][a-z0-9._-]{3,31}$/.test(normalizeAppAccount(value));
+  }
+
+  function validateAppPassword(value) {
+    var password = String(value || "");
+    if (password.length < 8 || password.length > 32) return false;
+    if (!/^[A-Za-z0-9]/.test(password)) return false;
+    return [
+      /[a-z]/,
+      /[A-Z]/,
+      /[0-9]/,
+      /[()!@#$%^&*|?><_-]/
+    ].filter(function (pattern) { return pattern.test(password); }).length >= 3;
+  }
+
+  function appAuthError(code, message) {
+    var error = new Error(String(message || code || "APP_ACCOUNT_AUTH_FAILED"));
+    error.code = String(code || "APP_ACCOUNT_AUTH_FAILED");
+    return error;
+  }
+
+  function authUserIdentifier(user) {
+    return String(
+      user && (user.uid || user.id || user.userId || user.UID || user.ID) || ""
+    );
+  }
+
+  function signInAppAccount(client, username, password) {
+    return Promise.resolve(client.auth.signIn({ username: username, password: password }))
+      .then(function (result) {
+        if (result && result.error) {
+          throw appAuthError(
+            result.error.code || result.error.error_code || "ACCOUNT_LOGIN_FAILED",
+            result.error.error_description || result.error.message || ""
+          );
+        }
+        return client.auth.getCurrentUser();
+      })
+      .then(function (user) {
+        var userId = authUserIdentifier(user);
+        if (!userId) throw appAuthError("AUTH_SESSION_MISSING", "账号登录后未取得云端身份");
+        return { userId: userId, username: username };
+      });
   }
 
   var recorderCallbacks = {};
@@ -1783,6 +1850,72 @@
             phoneMasked: phone.slice(0, 3) + "****" + phone.slice(-4)
           };
         });
+      });
+    },
+    appAuthSignInWithAccount: function (payload) {
+      var username = normalizeAppAccount(payload && payload.username);
+      var password = String(payload && payload.password || "");
+      if (!validateAppAccount(username)) {
+        return Promise.reject(appAuthError(
+          "INVALID_ACCOUNT_NAME",
+          "账号需为4-32位字母、数字或点号短横线，且以字母或数字开头"
+        ));
+      }
+      if (!validateAppPassword(password)) {
+        return Promise.reject(appAuthError(
+          "INVALID_ACCOUNT_PASSWORD",
+          "密码需为8-32位，并至少包含大小写字母、数字、符号中的三类"
+        ));
+      }
+      return getAppCloudbase().then(function (client) {
+        return signInAppAccount(client, username, password);
+      });
+    },
+    appAuthRegisterWithAccount: function (payload) {
+      var username = normalizeAppAccount(payload && payload.username);
+      var password = String(payload && payload.password || "");
+      if (!validateAppAccount(username)) {
+        return Promise.reject(appAuthError(
+          "INVALID_ACCOUNT_NAME",
+          "账号需为4-32位字母、数字或点号短横线，且以字母或数字开头"
+        ));
+      }
+      if (!validateAppPassword(password)) {
+        return Promise.reject(appAuthError(
+          "INVALID_ACCOUNT_PASSWORD",
+          "密码需为8-32位，并至少包含大小写字母、数字、符号中的三类"
+        ));
+      }
+      return getAppCloudbase().then(function (client) {
+        return client.auth.signInAnonymously({})
+          .then(function () {
+            return client.app.callFunction({
+              name: "login",
+              data: {
+                action: "registerAccount",
+                username: username,
+                password: password
+              }
+            });
+          })
+          .then(function (response) {
+            var result = response && response.result !== undefined ? response.result : response;
+            if (!result || result.success !== true) {
+              throw appAuthError(
+                result && result.code || "ACCOUNT_REGISTER_FAILED",
+                result && result.message || ""
+              );
+            }
+            return client.auth.signOut();
+          })
+          .then(function () {
+            return signInAppAccount(client, username, password);
+          })
+          .catch(function (error) {
+            return client.auth.signOut().catch(function () {}).then(function () {
+              throw error;
+            });
+          });
       });
     },
     appAuthSignOut: function () {
