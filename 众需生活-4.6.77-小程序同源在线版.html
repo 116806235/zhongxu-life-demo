@@ -20,7 +20,7 @@
     #zx-page-host{position:relative;flex:1;width:100%;max-width:100%;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch}
     #zx-page-host.zx-locked{overflow:hidden}
     #zx-page-host > .zx-page{display:block;width:100%;max-width:100%;min-height:100%;box-sizing:border-box}
-    .zx-page .app-login-method-tabs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:calc(8 * var(--zx-rpx));margin-top:calc(14 * var(--zx-rpx));padding:calc(6 * var(--zx-rpx));border-radius:calc(18 * var(--zx-rpx));background:#f1eee7}
+    .zx-page .app-login-method-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(8 * var(--zx-rpx));margin-top:calc(14 * var(--zx-rpx));padding:calc(6 * var(--zx-rpx));border-radius:calc(18 * var(--zx-rpx));background:#f1eee7}
     .zx-page .app-login-method-tabs button{width:100%!important;height:auto!important;min-height:0!important;margin:0;padding:8px 6px;border-radius:11px;background:transparent;color:#60736c;font-size:14px;line-height:1.2}
     .zx-page .app-login-method-tabs button.active{color:#fff;background:#2f6b55;box-shadow:0 6px 16px rgba(47,107,85,.18)}
     .zx-page .app-login-helper{margin-top:calc(10 * var(--zx-rpx));color:#7d8989;font-size:calc(24 * var(--zx-rpx));line-height:1.5}
@@ -31,6 +31,11 @@
     .zx-page .app-login-card .code-row .app-login-field{margin-top:0!important}
     .zx-page .app-login-card .code-row button{width:128px!important;height:48px!important;min-height:48px!important;padding:0 10px!important;border-radius:14px!important;font-size:14px!important}
     .zx-page .app-login-card .wechat-btn{margin-top:12px!important;min-height:50px!important;border-radius:16px!important;font-size:16px!important}
+    .zx-page .app-login-card .wechat-quick-login{margin-top:8px!important;min-height:44px!important;background:#1aad19!important;color:#fff!important;font-size:15px!important}
+    .zx-page .wechat-qr-box{margin:14px auto 0;padding:14px;border-radius:18px;background:#fff;border:1px solid rgba(47,107,85,.16);text-align:center}
+    .zx-page .wechat-qr-image{display:block;width:220px;height:220px;max-width:100%;margin:0 auto;border-radius:10px;background:#fff}
+    .zx-page .wechat-qr-status{margin-top:10px;font-size:14px;line-height:1.5;color:#334b42;word-break:break-word}
+    .zx-page .wechat-qr-refresh{margin-top:10px;min-height:40px!important;height:auto!important;padding:8px 12px!important;border:1px solid rgba(47,107,85,.2)!important;border-radius:12px!important;background:#eef5f0!important;color:#245b48!important;font-size:14px!important}
     @media (max-height:900px){.zx-page .app-login-helper{display:none!important}}
     .zx-page .auth-page .auth-photo{height:16vh!important;min-height:120px!important;max-height:220px!important}
     @media (min-width:900px) and (min-height:600px){
@@ -104,7 +109,7 @@
       <div id="zx-boot"><strong>众需生活正在加载</strong><div>正在载入小程序同源页面、组件和业务逻辑。</div><small id="zx-boot-note"></small></div>
     </main>
   </div>
-  <script>window.__ZX_MP_MANIFEST__={"version":"4.6.77","routes":100,"generatedAt":"2026-12-16T17:35:06.773Z"};</script>
+  <script>window.__ZX_MP_MANIFEST__={"version":"4.6.77","routes":100,"generatedAt":"2026-12-16T17:48:41.376Z"};</script>
   <script src="./assets/cloudbase.full.js"></script>
   
   <script src="./assets/miniprogram-bootstrap-4.6.77.js"></script>

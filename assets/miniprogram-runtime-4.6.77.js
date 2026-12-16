@@ -1918,6 +1918,66 @@
           });
       });
     },
+    appAuthWechatQrStart: function () {
+      return getAppCloudbase().then(function (client) {
+        return client.auth.getCurrentUser().catch(function () { return null; })
+          .then(function (currentUser) {
+            if (currentUser) return currentUser;
+            return client.auth.signInAnonymously({});
+          })
+          .then(function () {
+            return client.app.callFunction({
+              name: "login",
+              data: { action: "createWechatLoginTicket" }
+            });
+          })
+          .then(function (response) {
+            var result = response && response.result !== undefined ? response.result : response;
+            if (!result || result.success !== true) {
+              throw appAuthError(
+                result && result.code || "WECHAT_QR_CREATE_FAILED",
+                result && result.message || "微信二维码生成失败"
+              );
+            }
+            return {
+              ticket: String(result.ticket || ""),
+              qrUrl: String(result.qrUrl || ""),
+              expiresAt: Number(result.expiresAt) || 0
+            };
+          });
+      });
+    },
+    appAuthWechatQrPoll: function (payload) {
+      var ticket = String(payload && payload.ticket || "").trim().toLowerCase();
+      if (!/^[a-f0-9]{24}$/.test(ticket)) {
+        return Promise.reject(appAuthError("WECHAT_TICKET_INVALID", "登录二维码无效"));
+      }
+      return getAppCloudbase().then(function (client) {
+        return client.app.callFunction({
+          name: "login",
+          data: { action: "pollWechatLogin", ticket: ticket }
+        }).then(function (response) {
+          var result = response && response.result !== undefined ? response.result : response;
+          if (!result || result.success !== true) {
+            throw appAuthError(
+              result && result.code || "WECHAT_QR_POLL_FAILED",
+              result && result.message || "微信登录状态查询失败"
+            );
+          }
+          if (result.status !== "confirmed") {
+            return { status: String(result.status || "pending") };
+          }
+          return client.auth.signOut().catch(function () {}).then(function () {
+            return signInAppAccount(client, normalizeAppAccount(result.username), String(result.password || ""));
+          }).then(function (session) {
+            return {
+              status: "confirmed",
+              session: session
+            };
+          });
+        });
+      });
+    },
     appAuthSignOut: function () {
       return getAppCloudbase()
         .then(function (client) { return client.auth.signOut(); })
