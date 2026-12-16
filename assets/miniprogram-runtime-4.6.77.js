@@ -1518,6 +1518,65 @@
       });
   }
 
+  function ensureAnonymousAppSession(client) {
+    var wait = function (ms) {
+      return new Promise(function (resolve) { setTimeout(resolve, ms); });
+    };
+    var waitForUser = function (remaining) {
+      return client.auth.getCurrentUser()
+        .catch(function () { return null; })
+        .then(function (user) {
+          if (authUserIdentifier(user)) return user;
+          if (remaining <= 0) return null;
+          return wait(350).then(function () {
+            return waitForUser(remaining - 1);
+          });
+        });
+    };
+    return waitForUser(2).then(function (existing) {
+      if (existing) return existing;
+      var attempt = function (remaining) {
+        return Promise.resolve(client.auth.signInAnonymously({}))
+          .then(function (result) {
+            if (result && result.error) {
+              if (remaining > 0) return wait(500).then(function () { return attempt(remaining - 1); });
+              throw appAuthError(
+                result.error.code || result.error.error_code || "ANONYMOUS_LOGIN_FAILED",
+                result.error.error_description || result.error.message || ""
+              );
+            }
+            return waitForUser(4).then(function (user) {
+              if (user) return user;
+              if (remaining > 0) return wait(500).then(function () { return attempt(remaining - 1); });
+              throw appAuthError("ANONYMOUS_SESSION_MISSING", "匿名会话未就绪");
+            });
+          })
+          .catch(function (error) {
+            if (remaining > 0) return wait(500).then(function () { return attempt(remaining - 1); });
+            throw error;
+          });
+      };
+      return attempt(2);
+    });
+  }
+
+  function signInAppAccountWhenReady(client, username, password, remaining) {
+    return signInAppAccount(client, username, password).catch(function (error) {
+      var code = String(error && (error.code || error.message) || "").toUpperCase();
+      if (
+        remaining > 0 &&
+        /INVALID_USERNAME_OR_PASSWORD|INVALID_CREDENTIALS/.test(code)
+      ) {
+        return new Promise(function (resolve) {
+          setTimeout(resolve, 1200);
+        }).then(function () {
+          return signInAppAccountWhenReady(client, username, password, remaining - 1);
+        });
+      }
+      throw error;
+    });
+  }
+
   var recorderCallbacks = {};
   var activeRecorder = null;
   var recorderManager = {
@@ -1887,7 +1946,10 @@
         ));
       }
       return getAppCloudbase().then(function (client) {
-        return client.auth.signInAnonymously({})
+        return ensureAnonymousAppSession(client)
+          .then(function () {
+            return new Promise(function (resolve) { setTimeout(resolve, 450); });
+          })
           .then(function () {
             return client.app.callFunction({
               name: "login",
@@ -1906,9 +1968,6 @@
                 result && result.message || ""
               );
             }
-            return client.auth.signOut();
-          })
-          .then(function () {
             return signInAppAccount(client, username, password);
           })
           .catch(function (error) {
@@ -1920,42 +1979,54 @@
     },
     appAuthWechatQrStart: function () {
       return getAppCloudbase().then(function (client) {
-        return client.auth.getCurrentUser().catch(function () { return null; })
-          .then(function (currentUser) {
-            if (currentUser) return currentUser;
-            return client.auth.signInAnonymously({});
-          })
-          .then(function () {
+        var wait = function (ms) {
+          return new Promise(function (resolve) { setTimeout(resolve, ms); });
+        };
+        var createTicket = function (remaining) {
+          return wait(450).then(function () {
             return client.app.callFunction({
               name: "login",
               data: { action: "createWechatLoginTicket" }
             });
-          })
-          .then(function (response) {
+          }).then(function (response) {
             var result = response && response.result !== undefined ? response.result : response;
-            if (!result || result.success !== true) {
-              throw appAuthError(
-                result && result.code || "WECHAT_QR_CREATE_FAILED",
-                result && result.message || "微信二维码生成失败"
-              );
+            if (result && result.success === true) {
+              return {
+                ticket: String(result.ticket || ""),
+                pollKey: String(result.pollKey || ""),
+                qrUrl: String(result.qrUrl || ""),
+                expiresAt: Number(result.expiresAt) || 0
+              };
             }
-            return {
-              ticket: String(result.ticket || ""),
-              qrUrl: String(result.qrUrl || ""),
-              expiresAt: Number(result.expiresAt) || 0
-            };
+            var code = String(result && result.code || "WECHAT_QR_CREATE_FAILED");
+            if (code === "WECHAT_LOGIN_SESSION_REQUIRED" && remaining > 0) {
+              return wait(700).then(function () {
+                return ensureAnonymousAppSession(client);
+              }).then(function () {
+                return createTicket(remaining - 1);
+              });
+            }
+            throw appAuthError(
+              code,
+              result && result.message || "微信二维码生成失败"
+            );
           });
+        };
+        return ensureAnonymousAppSession(client).then(function () {
+          return createTicket(3);
+        });
       });
     },
     appAuthWechatQrPoll: function (payload) {
       var ticket = String(payload && payload.ticket || "").trim().toLowerCase();
-      if (!/^[a-f0-9]{24}$/.test(ticket)) {
+      var pollKey = String(payload && payload.pollKey || "").trim().toLowerCase();
+      if (!/^[a-f0-9]{24}$/.test(ticket) || !/^[a-f0-9]{32}$/.test(pollKey)) {
         return Promise.reject(appAuthError("WECHAT_TICKET_INVALID", "登录二维码无效"));
       }
       return getAppCloudbase().then(function (client) {
         return client.app.callFunction({
           name: "login",
-          data: { action: "pollWechatLogin", ticket: ticket }
+          data: { action: "pollWechatLogin", ticket: ticket, pollKey: pollKey }
         }).then(function (response) {
           var result = response && response.result !== undefined ? response.result : response;
           if (!result || result.success !== true) {
@@ -1968,7 +2039,12 @@
             return { status: String(result.status || "pending") };
           }
           return client.auth.signOut().catch(function () {}).then(function () {
-            return signInAppAccount(client, normalizeAppAccount(result.username), String(result.password || ""));
+            return signInAppAccountWhenReady(
+              client,
+              normalizeAppAccount(result.username),
+              String(result.password || ""),
+              5
+            );
           }).then(function (session) {
             return {
               status: "confirmed",
