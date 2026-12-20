@@ -1,6 +1,6 @@
-const CACHE_NAME = "zhongxu-life-4.6.79-zhongxu-4679-book-login-update-20261220-v1";
+const CACHE_NAME = "zhongxu-life-4.6.80-zhongxu-4680-full-login-music-library-20261220-v1";
 const APP_SHELL = [
-  "./众需生活-4.6.79-小程序同源在线版.html",
+  "./众需生活-4.6.80-小程序同源在线版.html",
   "./app.html",
   "./app-update.json",
   "./index.html",
@@ -27,5 +27,5 @@ self.addEventListener("fetch", (event) => {
       caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
     }
     return response;
-  }).catch(() => caches.match("./众需生活-4.6.79-小程序同源在线版.html"))));
+  }).catch(() => caches.match("./众需生活-4.6.80-小程序同源在线版.html"))));
 });

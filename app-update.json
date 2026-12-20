@@ -1,10 +1,15 @@
 {
-  "version": "4.6.79",
-  "versionCode": 40679,
-  "onlineVersion": "众需生活-4.6.79-小程序同源在线版.html",
-  "apkUrl": "https://116806235.github.io/zhongxu-life-demo/download/zhongxu-life-latest.apk?v=40679",
-  "downloadPage": "https://116806235.github.io/zhongxu-life-demo/download/?v=40679",
+  "version": "4.6.80",
+  "versionCode": 40680,
+  "onlineVersion": "众需生活-4.6.80-小程序同源在线版.html",
+  "apkUrl": "https://116806235.github.io/zhongxu-life-demo/download/zhongxu-life-latest.apk?v=40680",
+  "downloadPage": "https://116806235.github.io/zhongxu-life-demo/download/?v=40680",
   "releaseNotes": [
+    "APP登录页按手机、折叠屏、平板和桌面尺寸满屏适配，按钮不再只占半屏",
+    "账号支持绑定微信；APP点击微信一键登录后直接打开微信确认，不再显示扫码登录",
+    "短信验证码登录改由云端代理调用已购云短信服务，解决客户端跨域失败和验证码收不到",
+    "播放器“写歌赚钱”改为直达AI写歌页面，不再误跳音乐发行中心",
+    "播放器新增歌曲收藏、我的收藏和自建播放列表，可从收藏或歌单连续播放",
     "书稿支持生成高清书页图片并直接保存到手机相册，完整保留全书章节内容",
     "修复书稿与回忆录发布后误跳音乐播放器的问题，统一进入作品详情",
     "书稿和回忆录正文支持全屏阅读，作者可在阅读层直接编辑并保存",
@@ -92,5 +97,5 @@
     "内容广告位页面新增直达广告市场入口",
     "广告市场名称与入口统一，发布者广告位与广告主市场明确区分"
   ],
-  "publishedAt": "2026-12-19T16:36:22.942Z"
+  "publishedAt": "2026-12-20T02:21:53.544Z"
 }
