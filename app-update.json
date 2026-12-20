@@ -1,10 +1,14 @@
 {
-  "version": "4.6.86",
-  "versionCode": 40686,
-  "onlineVersion": "app-online-4.6.86.html",
-  "apkUrl": "https://zhonxvshenghuo-d2gx2x3u83b552dc7-1524439869.tcloudbaseapp.com/download/zhongxu-life-latest.apk?v=40686",
-  "downloadPage": "https://zhonxvshenghuo-d2gx2x3u83b552dc7-1524439869.tcloudbaseapp.com/download/?v=40686",
+  "version": "4.6.87",
+  "versionCode": 40687,
+  "onlineVersion": "app-online-4.6.87.html",
+  "apkUrl": "https://zhonxvshenghuo-d2gx2x3u83b552dc7-1524439869.tcloudbaseapp.com/download/zhongxu-life-latest.apk?v=40687",
+  "downloadPage": "https://zhonxvshenghuo-d2gx2x3u83b552dc7-1524439869.tcloudbaseapp.com/download/?v=40687",
   "releaseNotes": [
+    "全部17个业务云函数统一读取网关注入的真实用户身份，空身份不再查询任意用户资料",
+    "管理员接口增加空身份拒绝与超级管理员二次校验，普通用户无法读取用户列表、后台配置或资金数据",
+    "网页版和苹果端读取网关注入的真实用户身份，每次登录使用独立账号资料",
+    "微信授权预热的临时匿名会话不再被当成正式登录，不会进入“我的”或覆盖昵称",
     "首次随机艺名只在云端生成一次并永久保存，后续登录、退出和换设备均读取同一个名字",
     "用户自行修改的昵称标记为用户设置，后续登录和资料同步不会再次随机覆盖",
     "苹果桌面版识别主屏幕独立运行环境，改用微信官方唤起协议直接打开微信授权",
@@ -113,5 +117,5 @@
     "内容广告位页面新增直达广告市场入口",
     "广告市场名称与入口统一，发布者广告位与广告主市场明确区分"
   ],
-  "publishedAt": "2026-12-20T05:24:05.892Z"
+  "publishedAt": "2026-12-20T05:31:44.918Z"
 }
