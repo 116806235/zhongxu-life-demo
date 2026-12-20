@@ -1,10 +1,12 @@
 {
-  "version": "4.6.85",
-  "versionCode": 40685,
-  "onlineVersion": "app-online-4.6.85.html",
-  "apkUrl": "https://zhonxvshenghuo-d2gx2x3u83b552dc7-1524439869.tcloudbaseapp.com/download/zhongxu-life-latest.apk?v=40685",
-  "downloadPage": "https://zhonxvshenghuo-d2gx2x3u83b552dc7-1524439869.tcloudbaseapp.com/download/?v=40685",
+  "version": "4.6.86",
+  "versionCode": 40686,
+  "onlineVersion": "app-online-4.6.86.html",
+  "apkUrl": "https://zhonxvshenghuo-d2gx2x3u83b552dc7-1524439869.tcloudbaseapp.com/download/zhongxu-life-latest.apk?v=40686",
+  "downloadPage": "https://zhonxvshenghuo-d2gx2x3u83b552dc7-1524439869.tcloudbaseapp.com/download/?v=40686",
   "releaseNotes": [
+    "首次随机艺名只在云端生成一次并永久保存，后续登录、退出和换设备均读取同一个名字",
+    "用户自行修改的昵称标记为用户设置，后续登录和资料同步不会再次随机覆盖",
     "苹果桌面版识别主屏幕独立运行环境，改用微信官方唤起协议直接打开微信授权",
     "苹果登录页改为单一纵向滚动区域，支持向下滑动选择登录方式、填写账号和查看协议，不再自动回弹",
     "账号密码和短信登录前强制清除上一位云端会话，确保“我的”只显示本次登录账号，不再串成超级管理员",
@@ -111,5 +113,5 @@
     "内容广告位页面新增直达广告市场入口",
     "广告市场名称与入口统一，发布者广告位与广告主市场明确区分"
   ],
-  "publishedAt": "2026-12-20T05:12:04.664Z"
+  "publishedAt": "2026-12-20T05:24:05.892Z"
 }
