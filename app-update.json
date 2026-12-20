@@ -1,7 +1,7 @@
 {
   "version": "4.6.83",
   "versionCode": 40683,
-  "onlineVersion": "众需生活-4.6.83-小程序同源在线版.html",
+  "onlineVersion": "app-online-4.6.83.html",
   "apkUrl": "https://zhonxvshenghuo-d2gx2x3u83b552dc7-1524439869.tcloudbaseapp.com/download/zhongxu-life-latest.apk?v=40683",
   "downloadPage": "https://zhonxvshenghuo-d2gx2x3u83b552dc7-1524439869.tcloudbaseapp.com/download/?v=40683",
   "releaseNotes": [
@@ -105,5 +105,5 @@
     "内容广告位页面新增直达广告市场入口",
     "广告市场名称与入口统一，发布者广告位与广告主市场明确区分"
   ],
-  "publishedAt": "2026-12-20T04:05:14.108Z"
+  "publishedAt": "2026-12-20T04:11:02.183Z"
 }
