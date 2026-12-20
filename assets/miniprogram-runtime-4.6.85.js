@@ -1690,6 +1690,23 @@
     );
   }
 
+  function wechatStandaloneTarget(urlLink) {
+    var standalone = Boolean(
+      window.navigator &&
+      window.navigator.standalone === true
+    ) || Boolean(
+      window.matchMedia &&
+      window.matchMedia("(display-mode: standalone)").matches
+    );
+    if (!standalone) return String(urlLink || "");
+    var matched = String(urlLink || "").match(
+      /^https:\/\/(?:wxmpurl|wxaurl)\.cn\/([A-Za-z0-9_-]+)/i
+    );
+    return matched && matched[1]
+      ? "weixin://dl/business/?t=" + matched[1]
+      : String(urlLink || "");
+  }
+
   var recorderCallbacks = {};
   var activeRecorder = null;
   var recorderManager = {
@@ -2242,7 +2259,9 @@
         })
       );
       try {
-        window.location.href = prepared.urlLink;
+        var target = wechatStandaloneTarget(prepared.urlLink);
+        window.__zxLastExternalTarget = target;
+        window.location.href = target;
       } catch (error) {}
       return prepared;
     },
