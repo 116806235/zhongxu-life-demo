@@ -1,10 +1,14 @@
 {
-  "version": "4.6.82",
-  "versionCode": 40682,
-  "onlineVersion": "众需生活-4.6.82-小程序同源在线版.html",
-  "apkUrl": "https://116806235.github.io/zhongxu-life-demo/download/zhongxu-life-latest.apk?v=40682",
-  "downloadPage": "https://116806235.github.io/zhongxu-life-demo/download/?v=40682",
+  "version": "4.6.83",
+  "versionCode": 40683,
+  "onlineVersion": "众需生活-4.6.83-小程序同源在线版.html",
+  "apkUrl": "https://zhonxvshenghuo-d2gx2x3u83b552dc7-1524439869.tcloudbaseapp.com/download/zhongxu-life-latest.apk?v=40683",
+  "downloadPage": "https://zhonxvshenghuo-d2gx2x3u83b552dc7-1524439869.tcloudbaseapp.com/download/?v=40683",
   "releaseNotes": [
+    "电脑、苹果和鸿蒙线上入口迁移到云开发国内加速域名，修复浏览器跨域导致的微信一键登录“未启动”",
+    "点击微信一键登录直接打开微信授权，确认后自动绑定当前账号并返回原页面完成登录",
+    "从微信返回或重新切回页面时立即继续确认登录，不再等待页面刷新或重新点击",
+    "账号密码、短信验证码、微信一键登录三种方式继续并存，原有积分、作品和订单不受影响",
     "首页新增口袋律所、AI量化研究中心、直播广场、经营台统一四宫格入口，原有跳转保持不变",
     "登录注册页满屏样式改为全端生效，小程序和APP各机型底部不再留空",
     "修复APP短信验证码请求未建立匿名云端会话导致手机收不到验证码的问题",
@@ -101,5 +105,5 @@
     "内容广告位页面新增直达广告市场入口",
     "广告市场名称与入口统一，发布者广告位与广告主市场明确区分"
   ],
-  "publishedAt": "2026-12-20T03:32:26.286Z"
+  "publishedAt": "2026-12-20T04:05:14.108Z"
 }
