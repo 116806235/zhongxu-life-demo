@@ -1,6 +1,6 @@
-const CACHE_NAME = "zhongxu-life-4.6.81-zhongxu-4681-universal-auth-sms-session-20261220-v1";
+const CACHE_NAME = "zhongxu-life-4.6.82-zhongxu-4682-universal-auth-quad-entry-20261220-v1";
 const APP_SHELL = [
-  "./众需生活-4.6.81-小程序同源在线版.html",
+  "./众需生活-4.6.82-小程序同源在线版.html",
   "./app.html",
   "./app-update.json",
   "./index.html",
@@ -27,5 +27,5 @@ self.addEventListener("fetch", (event) => {
       caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
     }
     return response;
-  }).catch(() => caches.match("./众需生活-4.6.81-小程序同源在线版.html"))));
+  }).catch(() => caches.match("./众需生活-4.6.82-小程序同源在线版.html"))));
 });

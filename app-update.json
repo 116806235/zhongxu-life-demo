@@ -1,10 +1,11 @@
 {
-  "version": "4.6.81",
-  "versionCode": 40681,
-  "onlineVersion": "众需生活-4.6.81-小程序同源在线版.html",
-  "apkUrl": "https://116806235.github.io/zhongxu-life-demo/download/zhongxu-life-latest.apk?v=40681",
-  "downloadPage": "https://116806235.github.io/zhongxu-life-demo/download/?v=40681",
+  "version": "4.6.82",
+  "versionCode": 40682,
+  "onlineVersion": "众需生活-4.6.82-小程序同源在线版.html",
+  "apkUrl": "https://116806235.github.io/zhongxu-life-demo/download/zhongxu-life-latest.apk?v=40682",
+  "downloadPage": "https://116806235.github.io/zhongxu-life-demo/download/?v=40682",
   "releaseNotes": [
+    "首页新增口袋律所、AI量化研究中心、直播广场、经营台统一四宫格入口，原有跳转保持不变",
     "登录注册页满屏样式改为全端生效，小程序和APP各机型底部不再留空",
     "修复APP短信验证码请求未建立匿名云端会话导致手机收不到验证码的问题",
     "短信发送和校验统一走云端会话代理，注册、登录和微信绑定跳转保持原页面流程",
@@ -100,5 +101,5 @@
     "内容广告位页面新增直达广告市场入口",
     "广告市场名称与入口统一，发布者广告位与广告主市场明确区分"
   ],
-  "publishedAt": "2026-12-20T02:35:19.419Z"
+  "publishedAt": "2026-12-20T02:42:28.219Z"
 }
