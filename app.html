@@ -10,13 +10,17 @@
 <body><div class="box">众需生活正在检查更新…</div>
 <script>
 (async function(){
+  if(location.hostname==="116806235.github.io"){
+    location.replace("https://zhonxvshenghuo-d2gx2x3u83b552dc7-1524439869.tcloudbaseapp.com/app.html?from=legacy&t="+Date.now());
+    return;
+  }
   try{
     var response=await fetch("./app-update.json?t="+Date.now(),{cache:"no-store"});
     var info=await response.json();
     if(!info.onlineVersion)throw new Error("VERSION_MISSING");
     location.replace("./"+encodeURIComponent(info.onlineVersion)+"?source=pwa&v="+encodeURIComponent(info.versionCode||""));
   }catch(error){
-    location.replace("./app-online-4.6.83.html?source=pwa");
+    location.replace("./app-online-4.6.84.html?source=pwa");
   }
 })();
 </script></body></html>

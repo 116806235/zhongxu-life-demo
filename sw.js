@@ -1,6 +1,6 @@
-const CACHE_NAME = "zhongxu-life-4.6.83-zhongxu-4683-cloudbase-wechat-oneclick-20261220-v1";
+const CACHE_NAME = "zhongxu-life-4.6.84-zhongxu-4684-ios-wechat-oneclick-20261220-v1";
 const APP_SHELL = [
-  "./app-online-4.6.83.html",
+  "./app-online-4.6.84.html",
   "./app.html",
   "./app-update.json",
   "./index.html",
@@ -27,5 +27,5 @@ self.addEventListener("fetch", (event) => {
       caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
     }
     return response;
-  }).catch(() => caches.match("./app-online-4.6.83.html"))));
+  }).catch(() => caches.match("./app-online-4.6.84.html"))));
 });

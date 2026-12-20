@@ -1,10 +1,13 @@
 {
-  "version": "4.6.83",
-  "versionCode": 40683,
-  "onlineVersion": "app-online-4.6.83.html",
-  "apkUrl": "https://zhonxvshenghuo-d2gx2x3u83b552dc7-1524439869.tcloudbaseapp.com/download/zhongxu-life-latest.apk?v=40683",
-  "downloadPage": "https://zhonxvshenghuo-d2gx2x3u83b552dc7-1524439869.tcloudbaseapp.com/download/?v=40683",
+  "version": "4.6.84",
+  "versionCode": 40684,
+  "onlineVersion": "app-online-4.6.84.html",
+  "apkUrl": "https://zhonxvshenghuo-d2gx2x3u83b552dc7-1524439869.tcloudbaseapp.com/download/zhongxu-life-latest.apk?v=40684",
+  "downloadPage": "https://zhonxvshenghuo-d2gx2x3u83b552dc7-1524439869.tcloudbaseapp.com/download/?v=40684",
   "releaseNotes": [
+    "苹果Safari提前准备微信授权入口，点击微信一键登录时同步唤起微信，不再因异步等待被系统拦截",
+    "旧版苹果桌面快捷方式自动切换到国内加速入口，避免继续使用旧地址导致授权前跨域失败",
+    "协议签署保存后自动返回登录或原页面，并自动勾选已签署协议，不再停留在协议页",
     "电脑、苹果和鸿蒙线上入口迁移到云开发国内加速域名，修复浏览器跨域导致的微信一键登录“未启动”",
     "点击微信一键登录直接打开微信授权，确认后自动绑定当前账号并返回原页面完成登录",
     "从微信返回或重新切回页面时立即继续确认登录，不再等待页面刷新或重新点击",
@@ -105,5 +108,5 @@
     "内容广告位页面新增直达广告市场入口",
     "广告市场名称与入口统一，发布者广告位与广告主市场明确区分"
   ],
-  "publishedAt": "2026-12-20T04:31:42.140Z"
+  "publishedAt": "2026-12-20T04:57:04.629Z"
 }
