@@ -1,10 +1,17 @@
 {
-  "version": "4.6.87",
-  "versionCode": 40687,
-  "onlineVersion": "app-online-4.6.87.html",
-  "apkUrl": "https://zhonxvshenghuo-d2gx2x3u83b552dc7-1524439869.tcloudbaseapp.com/download/zhongxu-life-latest.apk?v=40687",
-  "downloadPage": "https://zhonxvshenghuo-d2gx2x3u83b552dc7-1524439869.tcloudbaseapp.com/download/?v=40687",
+  "version": "4.6.88",
+  "versionCode": 40688,
+  "onlineVersion": "app-online-4.6.88.html",
+  "apkUrl": "https://zhonxvshenghuo-d2gx2x3u83b552dc7-1524439869.tcloudbaseapp.com/download/zhongxu-life-latest.apk?v=40688",
+  "downloadPage": "https://zhonxvshenghuo-d2gx2x3u83b552dc7-1524439869.tcloudbaseapp.com/download/?v=40688",
   "releaseNotes": [
+    "发布页将正文内容与图片视频分区，附件支持左右轮播、缩略图切换和全屏滑动查看",
+    "发布确认框扩大整行点击热区和勾选框尺寸，解决错位与难点问题",
+    "朋友圈分享按钮直接打开分享界面；内容分享落地原内容页，不再误进音乐播放器",
+    "交易供应方支持地区、关键词、距离和信用排序，默认同城由近及远，刚发布内容立即显示",
+    "匹配不到商户时提供明显的关闭按钮，可返回上一页或首页",
+    "从分享链接返回首页后自动恢复捎一程背景图，并具备备用图片地址",
+    "未开启定位权限时主动提示开启，已填写内容和页面状态不会丢失",
     "全部17个业务云函数统一读取网关注入的真实用户身份，空身份不再查询任意用户资料",
     "管理员接口增加空身份拒绝与超级管理员二次校验，普通用户无法读取用户列表、后台配置或资金数据",
     "网页版和苹果端读取网关注入的真实用户身份，每次登录使用独立账号资料",
@@ -117,5 +124,5 @@
     "内容广告位页面新增直达广告市场入口",
     "广告市场名称与入口统一，发布者广告位与广告主市场明确区分"
   ],
-  "publishedAt": "2026-12-20T05:31:44.918Z"
+  "publishedAt": "2026-12-29T13:31:59.723Z"
 }
