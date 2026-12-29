@@ -1,9 +1,9 @@
 {
-  "version": "4.6.88",
-  "versionCode": 40688,
-  "onlineVersion": "app-online-4.6.88.html",
-  "apkUrl": "https://zhonxvshenghuo-d2gx2x3u83b552dc7-1524439869.tcloudbaseapp.com/download/zhongxu-life-latest.apk?v=40688",
-  "downloadPage": "https://zhonxvshenghuo-d2gx2x3u83b552dc7-1524439869.tcloudbaseapp.com/download/?v=40688",
+  "version": "4.6.89",
+  "versionCode": 40689,
+  "onlineVersion": "app-online-4.6.89.html",
+  "apkUrl": "https://zhonxvshenghuo-d2gx2x3u83b552dc7-1524439869.tcloudbaseapp.com/download/zhongxu-life-latest.apk?v=40689",
+  "downloadPage": "https://zhonxvshenghuo-d2gx2x3u83b552dc7-1524439869.tcloudbaseapp.com/download/?v=40689",
   "releaseNotes": [
     "发布页将正文内容与图片视频分区，附件支持左右轮播、缩略图切换和全屏滑动查看",
     "发布确认框扩大整行点击热区和勾选框尺寸，解决错位与难点问题",
@@ -124,5 +124,5 @@
     "内容广告位页面新增直达广告市场入口",
     "广告市场名称与入口统一，发布者广告位与广告主市场明确区分"
   ],
-  "publishedAt": "2026-12-29T13:40:01.488Z"
+  "publishedAt": "2026-12-29T19:00:56.048Z"
 }
